@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f4c7cf">
+  <title>Nossa história · Lorrayne &amp; Lucas</title>
+  <meta name="description" content="365 dias de nós, e uma vida inteira pela frente.">
+  <meta name="robots" content="noindex, nofollow"> <!-- presente privado: não aparece no Google -->
+
+  <!-- Fontes (manuscrita + elegante). Se estiver sem internet, o site usa fontes alternativas. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Dancing+Script:wght@500;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="travado">
+
+  <!-- Coração desenhado à mão, reutilizado em todo o site -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="coracao" viewBox="0 0 32 29">
+      <path d="M16 27C6 19.5 2 14.6 2 9.6 2 5.6 5 3 8.6 3c2.8 0 5.2 1.5 7.4 4.6C18.200 4.500 20.600 3 23.400 3 27 3 30 5.600 30 9.600 30 14.600 26 19.500 16 27z"
+            fill="currentColor" stroke="currentColor" stroke-width="1.500" stroke-linejoin="round"/>
+    </symbol>
+  </svg>
+
+  <!-- Corações flutuantes (gerados pelo JavaScript) -->
+  <div class="coracoes-flutuantes" id="coracoesFlutuantes" aria-hidden="true"></div>
+
+  <!-- =============================================================
+       1) TELA DE BOAS-VINDAS
+       ============================================================= -->
+  <section class="boas-vindas" id="boasVindas">
+    <div class="bv-conteudo">
+      <figure class="polaroid polaroid-capa">
+        <span class="fita fita-topo"></span>
+        <div class="polaroid-foto"><img id="capaFoto" alt="Foto de Lorrayne e Lucas" width="600" height="600"></div>
+        <figcaption id="capaLegenda"></figcaption>
+        <svg class="coracao-solto c1"><use href="#coracao"/></svg>
+      </figure>
+
+      <p class="mini-titulo">um presente feito à mão</p>
+      <h1 id="capaTitulo" class="titulo-grande"></h1>
+      <p id="capaFrase" class="frase-capa"></p>
+
+      <button class="botao-principal" id="botaoEntrar" type="button">
+        <span id="capaBotao"></span>
+        <svg class="icone-botao"><use href="#coracao"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <!-- =============================================================
+       CONTEÚDO PRINCIPAL (aparece depois de clicar em "Entrar")
+       ============================================================= -->
+  <div class="site" id="site" hidden>
+
+    <!-- Menu de navegação simples (rola de lado no celular) -->
+    <nav class="menu" id="menu" aria-label="Seções do site">
+      <a href="#contador">Contador</a>
+      <a href="#galeria">Galeria</a>
+      <a href="#historia">História</a>
+      <a href="#carta">Carta</a>
+      <a href="#saudade">Envelopes</a>
+      <a href="#musica">Música</a>
+      <a href="#surpresa">Surpresa</a>
+    </nav>
+
+    <main>
+
+      <!-- 2) CONTADOR -->
+      <section class="secao secao-contador" id="contador">
+        <header class="cabecalho-secao revelar">
+          <p class="mini-titulo">desde 18 de dezembro de 2025</p>
+          <h2>O tempo do nosso amor</h2>
+        </header>
+
+        <div class="rasgado-sombra revelar">
+        <div class="papel-rasgado">
+          <span class="fita fita-esq"></span>
+          <span class="fita fita-dir"></span>
+          <p class="contador-intro">Estamos juntos há</p>
+          <div class="contador" id="contador-grade" role="timer" aria-live="off">
+            <div class="contador-item"><strong id="cDias">0</strong><span>dias</span></div>
+            <div class="contador-item"><strong id="cHoras">00</strong><span>horas</span></div>
+            <div class="contador-item"><strong id="cMin">00</strong><span>minutos</span></div>
+            <div class="contador-item"><strong id="cSeg">00</strong><span>segundos</span></div>
+          </div>
+          <p class="contador-nota" id="contadorNota">e cada segundo vale a pena</p>
+        </div>
+        </div>
+      </section>
+
+      <!-- 3) GALERIA -->
+      <section class="secao" id="galeria">
+        <header class="cabecalho-secao revelar">
+          <p class="mini-titulo">pedacinhos de nós</p>
+          <h2>Nossa galeria</h2>
+        </header>
+        <div class="galeria" id="galeriaGrade"></div>
+      </section>
+
+      <!-- 4) LINHA DO TEMPO -->
+      <section class="secao" id="historia">
+        <header class="cabecalho-secao revelar">
+          <p class="mini-titulo">página por página</p>
+          <h2>Nossa história</h2>
+        </header>
+        <ol class="linha-do-tempo" id="linhaDoTempo"></ol>
+      </section>
+
+      <!-- 5) CARTA -->
+      <section class="secao" id="carta">
+        <header class="cabecalho-secao revelar">
+          <p class="mini-titulo">escrita com o coração</p>
+          <h2>Carta de amor</h2>
+        </header>
+
+        <div class="envelope-carta revelar">
+          <button class="selo-carta" id="botaoCarta" type="button" aria-expanded="false" aria-controls="cartaPapel">
+            <svg><use href="#coracao"/></svg>
+            <span>Toque para abrir a carta</span>
+          </button>
+          <article class="carta-papel" id="cartaPapel" hidden></article>
+        </div>
+      </section>
+
+      <!-- 6) ABRA QUANDO... -->
+      <section class="secao" id="saudade">
+        <header class="cabecalho-secao revelar">
+          <p class="mini-titulo">guardei pra você</p>
+          <h2>Abra quando…</h2>
+        </header>
+        <div class="envelopes" id="envelopesGrade"></div>
+      </section>
+
+      <!-- 7) MÚSICA -->
+      <section class="secao" id="musica">
+        <header class="cabecalho-secao revelar">
+          <p class="mini-titulo" id="musicaSub"></p>
+          <h2 id="musicaTitulo">Nossa música</h2>
+        </header>
+
+        <div class="player revelar" id="player">
+          <span class="fita fita-esq"></span>
+          <div class="disco" id="disco" aria-hidden="true">
+            <div class="disco-rotulo"><svg><use href="#coracao"/></svg></div>
+          </div>
+          <div class="equalizador" id="equalizador" aria-hidden="true">
+            <i></i><i></i><i></i><i></i><i></i>
+          </div>
+          <p class="player-obs" id="musicaObs"></p>
+          <div class="player-controles">
+            <button class="botao-play" id="botaoPlay" type="button" aria-label="Tocar música">
+              <svg class="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+              <svg class="i-pause" viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z" fill="currentColor"/></svg>
+            </button>
+            <div class="barra" id="barra" role="slider" aria-label="Progresso da música" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+              <div class="barra-cheia" id="barraCheia"></div>
+            </div>
+            <span class="tempo" id="tempoMusica">0:00</span>
+          </div>
+          <p class="player-aviso" id="playerAviso" hidden>Não encontrei o arquivo de música. Veja o LEIA-ME para adicionar a sua.</p>
+          <audio id="audio" preload="none" loop></audio>
+        </div>
+      </section>
+
+      <!-- 8) SURPRESA FINAL -->
+      <section class="secao secao-surpresa" id="surpresa">
+        <header class="cabecalho-secao revelar">
+          <p class="mini-titulo" id="surpChamada"></p>
+          <h2>Uma última surpresa</h2>
+        </header>
+
+        <div class="presente-area revelar">
+          <button class="presente" id="presente" type="button" aria-label="Abrir presente">
+            <span class="presente-tampa"><i class="laco"></i></span>
+            <span class="presente-caixa"><i class="fita-v"></i></span>
+          </button>
+          <p class="presente-instrucao" id="surpInstrucao"></p>
+
+          <div class="declaracao" id="declaracao" hidden>
+            <p class="declaracao-1" id="surpDeclaracao"></p>
+            <p class="declaracao-2" id="surpFinal"></p>
+            <div class="assinatura-final">
+              <svg><use href="#coracao"/></svg>
+              <span>Lorrayne &amp; Lucas · 18.12.2025 → ∞</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="rodape">
+      <p>Feito com muito amor ♥</p>
+    </footer>
+  </div>
+
+  <!-- Conteúdo editável primeiro, depois a lógica do site -->
+  <script src="js/content.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
